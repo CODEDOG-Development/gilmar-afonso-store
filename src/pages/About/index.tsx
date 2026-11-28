@@ -120,8 +120,8 @@ export default function AboutPage() {
         </div>
         <div className="h-[380px] md:h-[520px]">
           <ProductImage
-            src="/images/products/polo-bordo.jpeg"
-            alt="Polo bordô Gilmar Afonso"
+            src="/images/products/polo-egipcio-areia.jpeg"
+            alt="Polo Egípcio Piquet Premium na cor areia"
             loading="eager"
             fallbackColor="#6b1f2a"
           />

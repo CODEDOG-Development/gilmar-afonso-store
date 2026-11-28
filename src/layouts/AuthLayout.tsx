@@ -22,7 +22,7 @@ export function AuthLayout() {
       </div>
       <div className="relative hidden bg-image lg:block">
         <ProductImage
-          src="/images/products/camisa-social-preta.jpeg"
+          src="/images/products/camisa-slim-marinho.jpeg"
           alt=""
           loading="eager"
           fallbackColor="#171715"

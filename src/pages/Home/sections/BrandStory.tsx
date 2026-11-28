@@ -11,8 +11,8 @@ export function BrandStory() {
     <section className="grid bg-image md:min-h-[380px] md:grid-cols-[1.08fr_0.92fr]">
       <div className="h-[340px] md:h-auto md:min-h-[380px]">
         <ProductImage
-          src="/images/products/camisa-social-preta.jpeg"
-          alt="Detalhe de camisa social preta premium"
+          src="/images/products/camisa-slim-preta.jpeg"
+          alt="Camisa manga longa slim fit preta"
           fallbackColor="#171715"
         />
       </div>

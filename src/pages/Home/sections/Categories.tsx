@@ -10,21 +10,26 @@ const CARDS = [
   {
     label: 'CAMISETAS',
     to: ROUTES.category('camisetas'),
-    image: 'camiseta-cinza.jpeg',
-    color: '#8a8a88',
+    image: 'camiseta-egipcio-chumbo.jpeg',
+    color: '#4a4b4d',
   },
-  { label: 'POLOS', to: ROUTES.category('polos'), image: 'polo-bordo.jpeg', color: '#6b1f2a' },
+  {
+    label: 'POLOS',
+    to: ROUTES.category('polos'),
+    image: 'polo-egipcio-marrom.jpeg',
+    color: '#5a3e2b',
+  },
   {
     label: 'CAMISAS SOCIAIS',
     to: ROUTES.category('camisas-sociais'),
-    image: 'camisa-social-branca.jpeg',
+    image: 'camisa-slim-branca.jpeg',
     color: '#f4f3ef',
   },
   {
     label: 'VER COLEÇÃO',
     to: ROUTES.products,
-    image: 'camiseta-verde-militar.jpeg',
-    color: '#4b5340',
+    image: 'camiseta-egipcio-marinho.jpeg',
+    color: '#1f2a44',
   },
 ]
 

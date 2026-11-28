@@ -34,11 +34,13 @@ camisa-slim-marinho.jpeg
 camisa-slim-azul-clara.jpeg
 camisa-slim-branca.jpeg
 
-Fotos do projeto original (usadas no banner, nas categorias e na página Sobre):
-polo-bordo.jpeg            camiseta-cinza.jpeg
-polo-preta.jpeg            camiseta-preta.jpeg
-polo-branca.jpeg           camiseta-verde-militar.jpeg
-camisa-social-branca.jpeg  camisa-social-preta.jpeg
+Onde mais as fotos aparecem (fora das páginas de produto):
+- Banner da Home ............ polo-egipcio-preta.jpeg
+- Categorias da Home ........ camiseta-egipcio-chumbo, polo-egipcio-marrom,
+                              camisa-slim-branca, camiseta-egipcio-marinho
+- Seção "Peças que representam quem você é" ... camisa-slim-preta.jpeg
+- Página Sobre .............. polo-egipcio-areia.jpeg
+- Tela de login ............. camisa-slim-marinho.jpeg
 
 Produtos ainda de exemplo (até lá aparece uma silhueta na cor do produto):
 moletom-careca-preto.jpeg, moletom-canguru-cinza.jpeg, moletom-ziper-verde.jpeg

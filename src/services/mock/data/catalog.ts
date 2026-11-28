@@ -136,8 +136,7 @@ const seeds: Seed[] = [
       'Confeccionada em 100% algodão, entrega toque macio, respirabilidade e excelente desempenho no uso diário. A modelagem slim fit garante um caimento alinhado e moderno.\n\n100% algodão com toque confortável e respirável;\nModelagem slim fit que valoriza a silhueta sem restringir movimentos;\nConstrução leve e funcional para uso prolongado.',
     usageTips:
       'Ideal para trabalho, ambientes corporativos modernos, uso urbano e ocasiões casuais elegantes.\nCombina com jeans, chino, sarja ou alfaiataria leve.\nPode ser usada por dentro ou fora da calça.\nExcelente opção para meia-estação, inverno e uniformização casual.',
-    // PREÇO PROVISÓRIO: aguardando o valor do cliente
-    price: 159.9,
+    price: 249.9,
     categorySlug: 'camisas-sociais',
     brand: 'Gilmar Afonso',
     images: CAMISA_COLORS.map((color) => color.image),
@@ -309,21 +308,21 @@ export const categories: Category[] = [
     slug: 'camisetas',
     name: 'Camisetas',
     description: 'Camisetas em algodão pima peruano.',
-    image: img('camiseta-cinza.jpeg'),
+    image: img('camiseta-egipcio-chumbo.jpeg'),
   },
   {
     id: 'c2',
     slug: 'polos',
     name: 'Polos',
     description: 'Polos em malha piquet premium.',
-    image: img('polo-bordo.jpeg'),
+    image: img('polo-egipcio-marrom.jpeg'),
   },
   {
     id: 'c3',
     slug: 'camisas-sociais',
     name: 'Camisas Sociais',
     description: 'Camisas de manga longa em algodão.',
-    image: img('camisa-social-branca.jpeg'),
+    image: img('camisa-slim-branca.jpeg'),
   },
   {
     id: 'c4',

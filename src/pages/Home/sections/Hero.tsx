@@ -11,12 +11,12 @@ export function Hero() {
     <section className="relative flex min-h-[650px] items-end overflow-hidden bg-[#f2f0eb] px-[6%] pt-[320px] pb-8 md:h-[min(42vw,560px)] md:min-h-[480px] md:items-center md:px-[7%] md:py-0">
       <div className="absolute inset-0 md:left-[43%]">
         <ProductImage
-          src="/images/products/polo-preta.jpeg"
+          src="/images/products/polo-egipcio-preta.jpeg"
           alt="Modelo vestindo polo preta premium"
           loading="eager"
           fetchPriority="high"
           fallbackColor="#171715"
-          className="bg-[#e7e5df] object-top max-md:h-[370px] md:object-right"
+          className="bg-[#ece8e2] object-top mix-blend-normal max-md:h-[370px] md:object-center"
         />
       </div>
       {/* Degradê que garante leitura do texto sobre a foto */}
