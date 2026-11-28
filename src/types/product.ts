@@ -2,6 +2,15 @@ export interface ProductColor {
   name: string
   /** Cor em hexadecimal, usada na bolinha de seleção (swatch). */
   hex: string
+  /** Foto do produto nesta cor. Ao escolher a cor, a galeria mostra esta foto. */
+  image?: string
+}
+
+/** Tabela de medidas: cada linha tem um valor por tamanho, na mesma ordem de `sizes`. */
+export interface SizeChart {
+  unit: 'cm'
+  sizes: string[]
+  rows: { label: string; values: number[] }[]
 }
 
 export interface ProductSpec {
@@ -15,7 +24,10 @@ export interface Product {
   slug: string
   name: string
   subtitle: string
+  /** Parágrafos separados por linha em branco (\n\n). */
   description: string
+  /** Sugestões de combinação exibidas abaixo da descrição. */
+  usageTips?: string
   price: number
   /** Preço "de" (riscado). Quando existe, o produto está em promoção. */
   compareAtPrice?: number
@@ -25,6 +37,7 @@ export interface Product {
   colors: ProductColor[]
   sizes: string[]
   specs: ProductSpec[]
+  sizeChart?: SizeChart
   rating: number
   reviewCount: number
   stock: number

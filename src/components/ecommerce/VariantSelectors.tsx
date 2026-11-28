@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { ProductColor } from '@/types'
 import { cn } from '@/utils/cn'
 
@@ -14,7 +15,7 @@ export function ColorSelector({ colors, value, onChange }: ColorSelectorProps) {
       <legend className="mb-3 text-xs">
         Cor: <strong>{value}</strong>
       </legend>
-      <div className="flex gap-2.5">
+      <div className="flex flex-wrap gap-2.5">
         {colors.map((color) => (
           <label key={color.name} className="relative cursor-pointer" title={color.name}>
             <input
@@ -42,14 +43,17 @@ interface SizeSelectorProps {
   value: string | null
   onChange: (size: string) => void
   error?: boolean
+  /** Conteúdo ao lado do título (ex.: botão "Tabela de medidas"). */
+  action?: ReactNode
 }
 
-export function SizeSelector({ sizes, value, onChange, error }: SizeSelectorProps) {
+export function SizeSelector({ sizes, value, onChange, error, action }: SizeSelectorProps) {
   return (
-    <fieldset aria-invalid={error}>
+    <fieldset aria-invalid={error} className="relative">
       <legend className="mb-3 text-xs">
         Tamanho: <strong>{value ?? 'selecione'}</strong>
       </legend>
+      {action && <div className="absolute top-0 right-0">{action}</div>}
       <div className="flex flex-wrap gap-2">
         {sizes.map((size) => (
           <label key={size} className="cursor-pointer">

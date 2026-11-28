@@ -50,7 +50,8 @@ export const useCartStore = create<CartState>()(
             productId: product.id,
             slug: product.slug,
             name: product.name,
-            image: product.images[0] ?? '',
+            // A foto da linha é a da cor escolhida (se a cor tiver foto própria)
+            image: product.colors.find((c) => c.name === color)?.image ?? product.images[0] ?? '',
             price: product.price,
             color,
             size,

@@ -1,4 +1,4 @@
-import { Check, ShoppingBag } from 'lucide-react'
+import { Check, Ruler, ShoppingBag } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -10,9 +10,11 @@ import { ProductGallery } from '@/components/ecommerce/ProductGallery'
 import { ProductGrid } from '@/components/ecommerce/ProductGrid'
 import { QuantitySelector } from '@/components/ecommerce/QuantitySelector'
 import { ShippingEstimator } from '@/components/ecommerce/ShippingEstimator'
+import { SizeChartTable } from '@/components/ecommerce/SizeChartTable'
 import { ColorSelector, SizeSelector } from '@/components/ecommerce/VariantSelectors'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ROUTES } from '@/constants'
@@ -36,6 +38,7 @@ export default function ProductDetailsPage() {
 
 function ProductView({ product }: { product: Product }) {
   const [color, setColor] = useState(product.colors[0]?.name ?? '')
+  const [imageIndex, setImageIndex] = useState(0)
   const [size, setSize] = useState<string | null>(null)
   const [quantity, setQuantity] = useState(1)
   const [sizeError, setSizeError] = useState(false)
@@ -48,7 +51,25 @@ function ProductView({ product }: { product: Product }) {
   const category = categories?.find((c) => c.slug === product.categorySlug)
   const soldOut = product.stock === 0
   const off = discountPercent(product.price, product.compareAtPrice)
-  const colorHex = product.colors.find((c) => c.name === color)?.hex
+  // Cor da silhueta provisória de cada foto (a cor dona daquela foto)
+  const fallbackColors = product.images.map(
+    (src) => product.colors.find((c) => c.image === src)?.hex ?? product.colors[0]?.hex,
+  )
+
+  /** Escolheu a cor → a galeria pula para a foto dessa cor. */
+  function selectColor(name: string) {
+    setColor(name)
+    const photo = product.colors.find((c) => c.name === name)?.image
+    const index = photo ? product.images.indexOf(photo) : -1
+    if (index >= 0) setImageIndex(index)
+  }
+
+  /** Clicou numa miniatura → se a foto é de uma cor, a cor selecionada acompanha. */
+  function selectImage(index: number) {
+    setImageIndex(index)
+    const owner = product.colors.find((c) => c.image === product.images[index])
+    if (owner) setColor(owner.name)
+  }
 
   function addToCart(goToCheckout = false) {
     if (!size) {
@@ -102,7 +123,13 @@ function ProductView({ product }: { product: Product }) {
       />
 
       <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
-        <ProductGallery images={product.images} name={product.name} fallbackColor={colorHex} />
+        <ProductGallery
+          images={product.images}
+          name={product.name}
+          activeIndex={imageIndex}
+          onActiveChange={selectImage}
+          fallbackColors={fallbackColors}
+        />
 
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="eyebrow">{product.brand}</p>
@@ -124,7 +151,7 @@ function ProductView({ product }: { product: Product }) {
           </div>
 
           <div className="space-y-6">
-            <ColorSelector colors={product.colors} value={color} onChange={setColor} />
+            <ColorSelector colors={product.colors} value={color} onChange={selectColor} />
             <SizeSelector
               sizes={product.sizes}
               value={size}
@@ -133,6 +160,24 @@ function ProductView({ product }: { product: Product }) {
                 setSize(value)
                 setSizeError(false)
               }}
+              action={
+                product.sizeChart && (
+                  <Dialog>
+                    <DialogTrigger className="flex items-center gap-1.5 text-xs underline underline-offset-4 hover:text-accent-foreground">
+                      <Ruler className="size-3.5" aria-hidden /> Tabela de medidas
+                    </DialogTrigger>
+                    <DialogContent
+                      className="w-[min(640px,calc(100%-24px))]"
+                      aria-describedby={undefined}
+                    >
+                      <DialogTitle className="mb-4 text-xl font-medium">
+                        Tabela de medidas
+                      </DialogTitle>
+                      <SizeChartTable chart={product.sizeChart} highlight={size} />
+                    </DialogContent>
+                  </Dialog>
+                )
+              }
             />
 
             {soldOut ? (
@@ -173,12 +218,31 @@ function ProductView({ product }: { product: Product }) {
       <Tabs defaultValue="descricao" className="mt-16" id="avaliacoes">
         <TabsList>
           <TabsTrigger value="descricao">Descrição</TabsTrigger>
+          {product.sizeChart && <TabsTrigger value="medidas">Tabela de medidas</TabsTrigger>}
           <TabsTrigger value="especificacoes">Especificações</TabsTrigger>
           <TabsTrigger value="avaliacoes">Avaliações ({product.reviewCount})</TabsTrigger>
         </TabsList>
-        <TabsContent value="descricao">
-          <p className="max-w-2xl text-sm leading-[1.8] text-[#3d3c37]">{product.description}</p>
+        <TabsContent
+          value="descricao"
+          className="max-w-2xl space-y-4 text-sm leading-[1.8] text-[#3d3c37]"
+        >
+          {/* Cada linha em branco no texto vira um parágrafo */}
+          {product.description.split('\n\n').map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          {product.usageTips && (
+            <div className="rounded-sm bg-soft p-5">
+              <h3 className="mb-1 text-xs font-bold tracking-wide uppercase">Dicas de uso</h3>
+              {/* whitespace-pre-line: cada quebra de linha do texto vira uma linha na tela */}
+              <p className="whitespace-pre-line">{product.usageTips}</p>
+            </div>
+          )}
         </TabsContent>
+        {product.sizeChart && (
+          <TabsContent value="medidas" className="max-w-2xl">
+            <SizeChartTable chart={product.sizeChart} highlight={size} />
+          </TabsContent>
+        )}
         <TabsContent value="especificacoes">
           <dl className="max-w-2xl divide-y divide-border border-y border-border text-sm">
             {product.specs.map((spec) => (

@@ -7,15 +7,24 @@ import { cn } from '@/utils/cn'
 interface ProductGalleryProps {
   images: string[]
   name: string
-  fallbackColor?: string
+  /** Foto exibida (controlada pela página: muda junto com a cor escolhida). */
+  activeIndex: number
+  onActiveChange: (index: number) => void
+  /** Cor da silhueta provisória de cada foto, na mesma ordem de `images`. */
+  fallbackColors?: (string | undefined)[]
 }
 
 /**
  * Galeria com miniaturas, zoom ao passar o mouse (desktop) e tela cheia ao clicar.
  * O zoom move o "transform-origin" para o ponto do cursor e amplia 2x.
  */
-export function ProductGallery({ images, name, fallbackColor }: ProductGalleryProps) {
-  const [active, setActive] = useState(0)
+export function ProductGallery({
+  images,
+  name,
+  activeIndex: active,
+  onActiveChange: setActive,
+  fallbackColors = [],
+}: ProductGalleryProps) {
   const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null)
   const [lightbox, setLightbox] = useState(false)
   const current = images[active] ?? ''
@@ -29,9 +38,12 @@ export function ProductGallery({ images, name, fallbackColor }: ProductGalleryPr
   }
 
   return (
-    <div className="flex flex-col-reverse gap-3 md:flex-row">
+    <div className="flex min-w-0 flex-col-reverse gap-3 md:flex-row">
       {images.length > 1 && (
-        <ul className="flex gap-2 md:flex-col" aria-label="Fotos do produto">
+        <ul
+          className="flex gap-2 overflow-x-auto md:max-h-[min(70vh,640px)] md:flex-col md:overflow-x-visible md:overflow-y-auto"
+          aria-label="Fotos do produto"
+        >
           {images.map((src, index) => (
             <li key={src}>
               <button
@@ -40,11 +52,11 @@ export function ProductGallery({ images, name, fallbackColor }: ProductGalleryPr
                 aria-label={`Ver foto ${index + 1} de ${images.length}`}
                 aria-current={index === active}
                 className={cn(
-                  'block h-24 w-20 overflow-hidden rounded-sm border-2 transition-colors',
+                  'block h-24 w-20 shrink-0 overflow-hidden rounded-sm border-2 transition-colors',
                   index === active ? 'border-foreground' : 'border-transparent hover:border-border',
                 )}
               >
-                <ProductImage src={src} alt="" fallbackColor={fallbackColor} />
+                <ProductImage src={src} alt="" fallbackColor={fallbackColors[index]} />
               </button>
             </li>
           ))}
@@ -62,7 +74,7 @@ export function ProductGallery({ images, name, fallbackColor }: ProductGalleryPr
         <ProductImage
           src={current}
           alt={`${name} — foto ${active + 1}`}
-          fallbackColor={fallbackColor}
+          fallbackColor={fallbackColors[active]}
           loading="eager"
           fetchPriority="high"
           className="transition-transform duration-200 ease-out"
@@ -84,7 +96,7 @@ export function ProductGallery({ images, name, fallbackColor }: ProductGalleryPr
           <ProductImage
             src={current}
             alt={name}
-            fallbackColor={fallbackColor}
+            fallbackColor={fallbackColors[active]}
             className="rounded-md"
           />
         </DialogContent>

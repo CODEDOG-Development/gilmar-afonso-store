@@ -10,6 +10,8 @@ import { useCartStore } from '@/stores/cart.store'
 import type { Product } from '@/types'
 import { discountPercent } from '@/utils/format'
 
+const MAX_SWATCHES = 5
+
 /**
  * Card do produto (visual do .product-card original).
  * memo: a grade inteira não re-renderiza quando só o carrinho muda.
@@ -57,8 +59,8 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
         <p className="mb-2.5 text-xs text-muted-foreground">{product.subtitle}</p>
         <Price price={product.price} compareAtPrice={product.compareAtPrice} className="mb-3" />
         <div className="flex min-h-8 items-center justify-between">
-          <ul className="flex gap-1.5" aria-label="Cores disponíveis">
-            {product.colors.map((color) => (
+          <ul className="flex items-center gap-1.5" aria-label="Cores disponíveis">
+            {product.colors.slice(0, MAX_SWATCHES).map((color) => (
               <li
                 key={color.name}
                 title={color.name}
@@ -68,6 +70,13 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
                 <span className="sr-only">{color.name}</span>
               </li>
             ))}
+            {/* Muitas cores não cabem no card do celular: mostra 5 e um "+2" */}
+            {product.colors.length > MAX_SWATCHES && (
+              <li className="text-[11px] text-muted-foreground">
+                +{product.colors.length - MAX_SWATCHES}
+                <span className="sr-only"> cores</span>
+              </li>
+            )}
           </ul>
           <button
             type="button"

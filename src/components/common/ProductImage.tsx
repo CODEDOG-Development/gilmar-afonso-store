@@ -33,14 +33,16 @@ export function ProductImage({
   loading = 'lazy',
   ...props
 }: ProductImageProps) {
-  const [failed, setFailed] = useState(false)
+  // Guarda QUAL foto falhou (e não só "falhou"): ao trocar de cor, a foto nova é tentada de novo
+  const [failedSrc, setFailedSrc] = useState<string | null>(null)
+  const failed = failedSrc === src
   return (
     <img
       src={failed ? productPlaceholder(fallbackColor) : withBase(src)}
       alt={alt}
       loading={loading}
       decoding="async"
-      onError={() => setFailed(true)}
+      onError={() => setFailedSrc(src)}
       className={cn(
         'h-full w-full bg-image object-top',
         fit === 'contain' ? 'object-contain mix-blend-multiply' : 'object-cover',
