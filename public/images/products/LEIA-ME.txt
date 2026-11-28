@@ -18,15 +18,32 @@ camiseta-egipcio-azul-claro.jpeg
 camiseta-egipcio-off-white.jpeg
 camiseta-egipcio-branca.jpeg
 
-Fotos do projeto original (usadas nas polos, camisas, banner e categorias):
+POLO EGÍPCIO PIQUET PREMIUM (uma foto por cor, nesta ordem):
+polo-egipcio-preta.jpeg
+polo-egipcio-chumbo.jpeg
+polo-egipcio-marinho.jpeg
+polo-egipcio-marrom.jpeg
+polo-egipcio-areia.jpeg
+polo-egipcio-verde-escuro.jpeg
+polo-egipcio-verde-claro.jpeg
+polo-egipcio-branca.jpeg
+
+CAMISA MANGA LONGA SLIM FIT BÁSICA LISA (uma foto por cor, nesta ordem):
+camisa-slim-preta.jpeg
+camisa-slim-marinho.jpeg
+camisa-slim-azul-clara.jpeg
+camisa-slim-branca.jpeg
+
+Fotos do projeto original (usadas no banner, nas categorias e na página Sobre):
 polo-bordo.jpeg            camiseta-cinza.jpeg
 polo-preta.jpeg            camiseta-preta.jpeg
 polo-branca.jpeg           camiseta-verde-militar.jpeg
 camisa-social-branca.jpeg  camisa-social-preta.jpeg
 
 Produtos ainda de exemplo (até lá aparece uma silhueta na cor do produto):
-moletom-careca-preto.jpeg, moletom-canguru-cinza.jpeg, moletom-ziper-verde.jpeg,
-polo-azul-marinho.jpeg, camisa-social-azul.jpeg, camisa-oxford-branca.jpeg
+moletom-careca-preto.jpeg, moletom-canguru-cinza.jpeg, moletom-ziper-verde.jpeg
 
-Fotos extras da galeria: polo-bordo-costas.jpeg, camisa-social-branca-detalhe.jpeg
+ATENÇÃO: o nome tem que terminar em ".jpeg" uma única vez.
+"polo-egipcio-preta.jpeg.jpeg" NÃO carrega. No Windows, ative em
+Explorador de Arquivos > Exibir > Mostrar > Extensões de nomes de arquivos.
 Os nomes ficam em src/services/mock/data/catalog.ts.

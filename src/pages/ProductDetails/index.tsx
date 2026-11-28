@@ -228,7 +228,9 @@ function ProductView({ product }: { product: Product }) {
         >
           {/* Cada linha em branco no texto vira um parágrafo */}
           {product.description.split('\n\n').map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraph} className="whitespace-pre-line">
+              {paragraph}
+            </p>
           ))}
           {product.usageTips && (
             <div className="rounded-sm bg-soft p-5">

@@ -10,20 +10,17 @@ import { slugify } from '@/utils/format'
  */
 const img = (file: string) => `/images/products/${file}`
 
+/** Cores dos moletons (produtos ainda de exemplo). */
 const COLORS = {
   preto: { name: 'Preto', hex: '#111111' },
-  branco: { name: 'Branco', hex: '#f4f3ef' },
   cinza: { name: 'Cinza', hex: '#8a8a88' },
-  bordo: { name: 'Bordô', hex: '#6b1f2a' },
   verde: { name: 'Verde militar', hex: '#4b5340' },
-  marinho: { name: 'Azul-marinho', hex: '#1f2a44' },
-  azulClaro: { name: 'Azul claro', hex: '#b9cde3' },
 }
 
 const SIZES = ['P', 'M', 'G', 'GG']
 
 /**
- * Paleta das camisetas premium. O nome da foto sai do nome da cor:
+ * Paleta das camisetas, polos e camisas. O nome da foto sai do nome da cor:
  * withPhotos('camiseta-pima', ...) → "Azul claro" vira camiseta-pima-azul-claro.jpeg
  */
 const TEE = {
@@ -33,6 +30,9 @@ const TEE = {
   bordo: { name: 'Bordô', hex: '#6b1f2a' },
   azulClaro: { name: 'Azul claro', hex: '#b9cde3' },
   verdeClaro: { name: 'Verde claro', hex: '#b9cba6' },
+  verdeEscuro: { name: 'Verde escuro', hex: '#2f4a36' },
+  marrom: { name: 'Marrom', hex: '#5a3e2b' },
+  areia: { name: 'Areia', hex: '#d8c8a8' },
   offWhite: { name: 'Off-white', hex: '#ece6da' },
   branca: { name: 'Branca', hex: '#f4f3ef' },
 }
@@ -47,6 +47,24 @@ const PIMA_COLORS = withPhotos('camiseta-pima', [
   TEE.bordo,
   TEE.azulClaro,
   TEE.verdeClaro,
+  TEE.branca,
+])
+
+const POLO_COLORS = withPhotos('polo-egipcio', [
+  TEE.preta,
+  TEE.chumbo,
+  TEE.marinho,
+  TEE.marrom,
+  TEE.areia,
+  TEE.verdeEscuro,
+  TEE.verdeClaro,
+  TEE.branca,
+])
+
+const CAMISA_COLORS = withPhotos('camisa-slim', [
+  TEE.preta,
+  TEE.marinho,
+  { name: 'Azul clara', hex: '#b9cde3' },
   TEE.branca,
 ])
 
@@ -76,94 +94,79 @@ type Seed = Omit<Product, 'id' | 'slug' | 'specs' | 'sizes' | 'createdAt'> &
 
 const seeds: Seed[] = [
   {
-    name: 'Polo Clássica Bordô',
-    subtitle: 'Algodão premium',
+    name: 'Polo Egípcio Piquet Premium',
+    subtitle: 'Malha piquet com elastano',
     description:
-      'A polo que funciona do escritório ao fim de semana. Malha piquet de algodão premium, gola estruturada que não deforma e botões em tom sobre tom.',
-    price: 119.9,
+      'Produzida com 98% de algodão Pima e 2% de elastano.\n\nOferece toque extremamente macio, respirabilidade superior, caimento refinado e conforto prolongado.',
+    usageTips:
+      'Ideal para ambientes corporativos, eventos, viagens e ocasiões casuais sofisticadas.\nCombina com alfaiataria, chino, sarja e jeans refinado.',
+    price: 199.9,
     categorySlug: 'polos',
     brand: 'Gilmar Afonso',
-    images: [img('polo-bordo.jpeg'), img('polo-bordo-costas.jpeg')],
-    colors: [COLORS.bordo, COLORS.preto, COLORS.branco],
-    rating: 4.8,
-    reviewCount: 64,
-    stock: 24,
-    soldCount: 412,
-    isFeatured: true,
-  },
-  {
-    name: 'Camisa Social Branca',
-    subtitle: 'Corte elegante',
-    description:
-      'Camisa social de corte elegante em tricoline com toque macio. Colarinho italiano, punho com dois botões e acabamento premium em cada costura.',
-    price: 159.9,
-    categorySlug: 'camisas-sociais',
-    brand: 'GA Social',
-    images: [img('camisa-social-branca.jpeg'), img('camisa-social-branca-detalhe.jpeg')],
-    colors: [COLORS.branco, COLORS.preto],
+    images: POLO_COLORS.map((color) => color.image),
+    colors: POLO_COLORS,
+    sizes: ['P', 'M', 'G', 'GG', 'XG'],
+    specs: [
+      { label: 'Composição', value: '98% algodão pima, 2% elastano' },
+      { label: 'Malha', value: 'Piquet' },
+      { label: 'Tamanhos', value: 'P ao XG' },
+      { label: 'Cores', value: POLO_COLORS.map((color) => color.name).join(', ') },
+    ],
+    sizeChart: {
+      unit: 'cm',
+      sizes: ['P', 'M', 'G', 'GG', 'XG'],
+      rows: [
+        { label: 'Ombro', values: [43, 45, 47, 49, 51] },
+        { label: 'Tórax', values: [52, 55, 58, 61, 64] },
+        { label: 'Quadril', values: [50, 53, 56, 59, 62] },
+        { label: 'Comprimento do corpo', values: [73, 75, 77, 79, 81] },
+        { label: 'Manga', values: [21, 22, 23, 24, 25] },
+      ],
+    },
     rating: 4.9,
-    reviewCount: 38,
-    stock: 15,
-    soldCount: 230,
+    reviewCount: 52,
+    stock: 60,
+    soldCount: 700,
     isFeatured: true,
-    specs: specs(
-      '100% algodão tricoline fio 60',
-      'Slim fit',
-      'Lavar na máquina e passar com ferro morno.',
-    ),
   },
   {
-    name: 'Polo Clássica Preta',
-    subtitle: 'Essencial masculino',
+    name: 'Camisa Manga Longa Slim Fit Básica Lisa',
+    subtitle: 'Essencial atemporal, conforto natural',
     description:
-      'O essencial do guarda-roupa masculino. Piquet de algodão premium com caimento reto e acabamento impecável.',
-    price: 119.9,
-    categorySlug: 'polos',
-    brand: 'Gilmar Afonso',
-    images: [img('polo-preta.jpeg')],
-    colors: [COLORS.preto, COLORS.branco, COLORS.cinza],
-    rating: 4.7,
-    reviewCount: 81,
-    stock: 30,
-    soldCount: 520,
-    isFeatured: false,
-  },
-  {
-    name: 'Camisa Social Preta',
-    subtitle: 'Visual sofisticado',
-    description:
-      'Visual sofisticado para ocasiões especiais. Tecido com leve elastano que acompanha o movimento sem amassar.',
+      'Confeccionada em 100% algodão, entrega toque macio, respirabilidade e excelente desempenho no uso diário. A modelagem slim fit garante um caimento alinhado e moderno.\n\n100% algodão com toque confortável e respirável;\nModelagem slim fit que valoriza a silhueta sem restringir movimentos;\nConstrução leve e funcional para uso prolongado.',
+    usageTips:
+      'Ideal para trabalho, ambientes corporativos modernos, uso urbano e ocasiões casuais elegantes.\nCombina com jeans, chino, sarja ou alfaiataria leve.\nPode ser usada por dentro ou fora da calça.\nExcelente opção para meia-estação, inverno e uniformização casual.',
+    // PREÇO PROVISÓRIO: aguardando o valor do cliente
     price: 159.9,
     categorySlug: 'camisas-sociais',
-    brand: 'GA Social',
-    images: [img('camisa-social-preta.jpeg')],
-    colors: [COLORS.preto, COLORS.branco],
-    rating: 4.8,
-    reviewCount: 27,
-    stock: 12,
-    soldCount: 190,
-    isFeatured: true,
-    specs: specs(
-      '97% algodão, 3% elastano',
-      'Slim fit',
-      'Lavar na máquina e passar com ferro morno.',
-    ),
-  },
-  {
-    name: 'Polo Branca',
-    subtitle: 'Clássica e versátil',
-    description:
-      'Clássica e versátil, combina com jeans, sarja ou alfaiataria. Malha respirável para os dias quentes.',
-    price: 119.9,
-    categorySlug: 'polos',
     brand: 'Gilmar Afonso',
-    images: [img('polo-branca.jpeg')],
-    colors: [COLORS.branco, COLORS.preto, COLORS.cinza],
-    rating: 4.6,
-    reviewCount: 33,
-    stock: 18,
-    soldCount: 205,
-    isFeatured: false,
+    images: CAMISA_COLORS.map((color) => color.image),
+    colors: CAMISA_COLORS,
+    // Numeração de camisa, como no catálogo da fábrica
+    sizes: ['2', '3', '4', '5', '6'],
+    specs: [
+      { label: 'Composição', value: '100% algodão' },
+      { label: 'Modelagem', value: 'Slim fit' },
+      { label: 'Manga', value: 'Longa' },
+      { label: 'Tamanhos', value: '2 ao 6' },
+      { label: 'Cores', value: CAMISA_COLORS.map((color) => color.name).join(', ') },
+    ],
+    sizeChart: {
+      unit: 'cm',
+      sizes: ['2', '3', '4', '5', '6'],
+      // A linha "Colarinho" veio sem valores da fábrica; entra quando o cliente enviar
+      rows: [
+        { label: 'Tórax', values: [55, 57, 59, 61, 64] },
+        { label: 'Quadril', values: [53, 54, 56, 59, 63] },
+        { label: 'Comprimento do corpo', values: [71, 73, 75, 79, 83] },
+        { label: 'Comprimento da manga', values: [63, 64, 65, 66, 67] },
+      ],
+    },
+    rating: 4.8,
+    reviewCount: 24,
+    stock: 50,
+    soldCount: 380,
+    isFeatured: true,
   },
   {
     name: 'Camiseta Pima Premium',
@@ -172,7 +175,7 @@ const seeds: Seed[] = [
       'A Camiseta Pima Premium é confeccionada em algodão peruano pima, uma das fibras mais nobres do mundo, reconhecida por sua suavidade incomparável, brilho natural e alta durabilidade.\n\nGola redonda, estruturada com reforço interno ombro a ombro, caimento impecável. 100% algodão pima.',
     usageTips:
       'Perfeita para composições casuais refinadas ou base para sobreposições elegantes. Combina com calças de alfaiataria, jeans ou sarja.',
-    price: 89.9,
+    price: 179.9,
     categorySlug: 'camisetas',
     brand: 'Gilmar Afonso',
     // Uma foto por cor, na mesma ordem das cores abaixo
@@ -208,7 +211,7 @@ const seeds: Seed[] = [
       'Minimalista, sofisticada e extremamente confortável. A camiseta de algodão egípcio é produzida com 93% algodão egípcio e 3% elastano.\n\nFio penteado, acabamento premium, garante brilho suave e caimento impecável. Toque sedoso e fresco, conforto absoluto.\n\nCosturas precisas e estrutura pensada para durabilidade e sofisticação.',
     usageTips:
       'Ideal para compor visuais casuais refinados ou como base para sobreposições elegantes.\nCombina com calças jeans, sarja, alfaiataria ou bermudas.\nPerfeita para ser usada sozinha, por baixo de camisas abertas ou blazers.',
-    price: 89.9,
+    price: 149.9,
     categorySlug: 'camisetas',
     brand: 'Gilmar Afonso',
     images: EGIPCIO_COLORS.map((color) => color.image),
@@ -272,65 +275,6 @@ const seeds: Seed[] = [
     specs: specs('80% algodão, 20% poliéster, felpado', 'Regular fit'),
   },
   {
-    name: 'Polo Piquet Azul-Marinho',
-    subtitle: 'Clássico atemporal',
-    description:
-      'O azul-marinho clássico em malha piquet com detalhe de vivo na gola e nas mangas.',
-    price: 129.9,
-    compareAtPrice: 149.9,
-    categorySlug: 'polos',
-    brand: 'Gilmar Afonso',
-    images: [img('polo-azul-marinho.jpeg')],
-    colors: [COLORS.marinho, COLORS.branco],
-    rating: 4.7,
-    reviewCount: 29,
-    stock: 16,
-    soldCount: 176,
-    isFeatured: false,
-  },
-  {
-    name: 'Camisa Social Azul Clara',
-    subtitle: 'Para o dia a dia no escritório',
-    description:
-      'Camisa social azul clara com tratamento que facilita o passar. Ideal para a rotina de trabalho.',
-    price: 169.9,
-    categorySlug: 'camisas-sociais',
-    brand: 'GA Social',
-    images: [img('camisa-social-azul.jpeg')],
-    colors: [COLORS.azulClaro, COLORS.branco],
-    rating: 4.6,
-    reviewCount: 15,
-    stock: 11,
-    soldCount: 87,
-    isFeatured: false,
-    specs: specs(
-      '100% algodão fácil de passar',
-      'Slim fit',
-      'Lavar na máquina e passar com ferro morno.',
-    ),
-  },
-  {
-    name: 'Camisa Oxford Branca',
-    subtitle: 'Textura marcante',
-    description:
-      'Tecido oxford com textura marcante e colarinho com botões. Elegância que dispensa gravata.',
-    price: 179.9,
-    categorySlug: 'camisas-sociais',
-    brand: 'GA Social',
-    images: [img('camisa-oxford-branca.jpeg')],
-    colors: [COLORS.branco, COLORS.azulClaro],
-    rating: 4.9,
-    reviewCount: 21,
-    stock: 7,
-    soldCount: 112,
-    isFeatured: false,
-    specs: specs(
-      '100% algodão oxford',
-      'Regular fit',
-      'Lavar na máquina e passar com ferro morno.',
-    ),
-  },
-  {
     name: 'Moletom Zíper Verde Militar',
     subtitle: 'Jaqueta em moletom',
     description:
@@ -371,14 +315,14 @@ export const categories: Category[] = [
     id: 'c2',
     slug: 'polos',
     name: 'Polos',
-    description: 'Piquet de algodão com gola estruturada.',
+    description: 'Polos em malha piquet premium.',
     image: img('polo-bordo.jpeg'),
   },
   {
     id: 'c3',
     slug: 'camisas-sociais',
     name: 'Camisas Sociais',
-    description: 'Corte elegante para ocasiões especiais.',
+    description: 'Camisas de manga longa em algodão.',
     image: img('camisa-social-branca.jpeg'),
   },
   {
