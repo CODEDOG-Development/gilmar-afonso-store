@@ -14,14 +14,16 @@ const COLORS = {
   preto: { name: 'Preto', hex: '#111111' },
   branco: { name: 'Branco', hex: '#f4f3ef' },
   cinza: { name: 'Cinza', hex: '#8a8a88' },
+  bordo: { name: 'Bordô', hex: '#6b1f2a' },
   verde: { name: 'Verde militar', hex: '#4b5340' },
+  marinho: { name: 'Azul-marinho', hex: '#1f2a44' },
   azulClaro: { name: 'Azul claro', hex: '#b9cde3' },
 }
 
 const SIZES = ['P', 'M', 'G', 'GG']
 
 /**
- * Paleta das camisetas e polos premium. O nome da foto sai do nome da cor:
+ * Paleta das camisetas premium. O nome da foto sai do nome da cor:
  * withPhotos('camiseta-pima', ...) → "Azul claro" vira camiseta-pima-azul-claro.jpeg
  */
 const TEE = {
@@ -31,9 +33,6 @@ const TEE = {
   bordo: { name: 'Bordô', hex: '#6b1f2a' },
   azulClaro: { name: 'Azul claro', hex: '#b9cde3' },
   verdeClaro: { name: 'Verde claro', hex: '#b9cba6' },
-  verdeEscuro: { name: 'Verde escuro', hex: '#2f4a36' },
-  marrom: { name: 'Marrom', hex: '#5a3e2b' },
-  areia: { name: 'Areia', hex: '#d8c8a8' },
   offWhite: { name: 'Off-white', hex: '#ece6da' },
   branca: { name: 'Branca', hex: '#f4f3ef' },
 }
@@ -47,17 +46,6 @@ const PIMA_COLORS = withPhotos('camiseta-pima', [
   TEE.marinho,
   TEE.bordo,
   TEE.azulClaro,
-  TEE.verdeClaro,
-  TEE.branca,
-])
-
-const POLO_COLORS = withPhotos('polo-egipcio', [
-  TEE.preta,
-  TEE.chumbo,
-  TEE.marinho,
-  TEE.marrom,
-  TEE.areia,
-  TEE.verdeEscuro,
   TEE.verdeClaro,
   TEE.branca,
 ])
@@ -88,39 +76,19 @@ type Seed = Omit<Product, 'id' | 'slug' | 'specs' | 'sizes' | 'createdAt'> &
 
 const seeds: Seed[] = [
   {
-    name: 'Polo Egípcio Piquet Premium',
-    subtitle: 'Malha piquet com elastano',
+    name: 'Polo Clássica Bordô',
+    subtitle: 'Algodão premium',
     description:
-      'Produzida com 98% de algodão Pima e 2% de elastano.\n\nOferece toque extremamente macio, respirabilidade superior, caimento refinado e conforto prolongado.',
-    usageTips:
-      'Ideal para ambientes corporativos, eventos, viagens e ocasiões casuais sofisticadas.\nCombina com alfaiataria, chino, sarja e jeans refinado.',
+      'A polo que funciona do escritório ao fim de semana. Malha piquet de algodão premium, gola estruturada que não deforma e botões em tom sobre tom.',
     price: 119.9,
     categorySlug: 'polos',
     brand: 'Gilmar Afonso',
-    images: POLO_COLORS.map((color) => color.image),
-    colors: POLO_COLORS,
-    sizes: ['P', 'M', 'G', 'GG', 'XG'],
-    specs: [
-      { label: 'Composição', value: '98% algodão pima, 2% elastano' },
-      { label: 'Malha', value: 'Piquet' },
-      { label: 'Tamanhos', value: 'P ao XG' },
-      { label: 'Cores', value: POLO_COLORS.map((color) => color.name).join(', ') },
-    ],
-    sizeChart: {
-      unit: 'cm',
-      sizes: ['P', 'M', 'G', 'GG', 'XG'],
-      rows: [
-        { label: 'Ombro', values: [43, 45, 47, 49, 51] },
-        { label: 'Tórax', values: [52, 55, 58, 61, 64] },
-        { label: 'Quadril', values: [50, 53, 56, 59, 62] },
-        { label: 'Comprimento do corpo', values: [73, 75, 77, 79, 81] },
-        { label: 'Manga', values: [21, 22, 23, 24, 25] },
-      ],
-    },
-    rating: 4.9,
-    reviewCount: 52,
-    stock: 60,
-    soldCount: 700,
+    images: [img('polo-bordo.jpeg'), img('polo-bordo-costas.jpeg')],
+    colors: [COLORS.bordo, COLORS.preto, COLORS.branco],
+    rating: 4.8,
+    reviewCount: 64,
+    stock: 24,
+    soldCount: 412,
     isFeatured: true,
   },
   {
@@ -145,6 +113,22 @@ const seeds: Seed[] = [
     ),
   },
   {
+    name: 'Polo Clássica Preta',
+    subtitle: 'Essencial masculino',
+    description:
+      'O essencial do guarda-roupa masculino. Piquet de algodão premium com caimento reto e acabamento impecável.',
+    price: 119.9,
+    categorySlug: 'polos',
+    brand: 'Gilmar Afonso',
+    images: [img('polo-preta.jpeg')],
+    colors: [COLORS.preto, COLORS.branco, COLORS.cinza],
+    rating: 4.7,
+    reviewCount: 81,
+    stock: 30,
+    soldCount: 520,
+    isFeatured: false,
+  },
+  {
     name: 'Camisa Social Preta',
     subtitle: 'Visual sofisticado',
     description:
@@ -164,6 +148,22 @@ const seeds: Seed[] = [
       'Slim fit',
       'Lavar na máquina e passar com ferro morno.',
     ),
+  },
+  {
+    name: 'Polo Branca',
+    subtitle: 'Clássica e versátil',
+    description:
+      'Clássica e versátil, combina com jeans, sarja ou alfaiataria. Malha respirável para os dias quentes.',
+    price: 119.9,
+    categorySlug: 'polos',
+    brand: 'Gilmar Afonso',
+    images: [img('polo-branca.jpeg')],
+    colors: [COLORS.branco, COLORS.preto, COLORS.cinza],
+    rating: 4.6,
+    reviewCount: 33,
+    stock: 18,
+    soldCount: 205,
+    isFeatured: false,
   },
   {
     name: 'Camiseta Pima Premium',
@@ -272,6 +272,23 @@ const seeds: Seed[] = [
     specs: specs('80% algodão, 20% poliéster, felpado', 'Regular fit'),
   },
   {
+    name: 'Polo Piquet Azul-Marinho',
+    subtitle: 'Clássico atemporal',
+    description:
+      'O azul-marinho clássico em malha piquet com detalhe de vivo na gola e nas mangas.',
+    price: 129.9,
+    compareAtPrice: 149.9,
+    categorySlug: 'polos',
+    brand: 'Gilmar Afonso',
+    images: [img('polo-azul-marinho.jpeg')],
+    colors: [COLORS.marinho, COLORS.branco],
+    rating: 4.7,
+    reviewCount: 29,
+    stock: 16,
+    soldCount: 176,
+    isFeatured: false,
+  },
+  {
     name: 'Camisa Social Azul Clara',
     subtitle: 'Para o dia a dia no escritório',
     description:
@@ -354,7 +371,7 @@ export const categories: Category[] = [
     id: 'c2',
     slug: 'polos',
     name: 'Polos',
-    description: 'Polos em malha piquet premium.',
+    description: 'Piquet de algodão com gola estruturada.',
     image: img('polo-bordo.jpeg'),
   },
   {
